@@ -1,4 +1,6 @@
 
+using Microsoft.Extensions.Options;
+
 namespace SMS.API
 {
     public class Program
@@ -19,6 +21,12 @@ namespace SMS.API
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+
+                // SwaggerUI
+                app.UseSwaggerUI(options =>
+                {
+                    options.SwaggerEndpoint("/openapi/v1.json", "SMS.API");
+                });
             }
 
             app.UseHttpsRedirection();
